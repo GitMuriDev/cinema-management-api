@@ -1,0 +1,25 @@
+services:
+
+  # ── Serviço do Banco de Dados SQL (MySQL) ─────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: cinema-local-mysql
+    environment:
+      MYSQL_DATABASE: cinemadatabase
+      MYSQL_USER: murillo_admin
+      MYSQL_PASSWORD: MurilloPasswordMySQL2026!
+      MYSQL_ROOT_PASSWORD: RootPasswordSecure2026!
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - mysql_local_data:/var/lib/mysql
+
+# Volume para salvar seus filmes e dados localmente no seu computador
+volumes:
+  mysql_local_data:
